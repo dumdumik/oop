@@ -22,7 +22,6 @@ from django.conf import settings
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-     path('', RedirectView.as_view(url='localLibrary', permanent=True)),
-    path('localLibrary/', include('main.urls')),
+    path('', include('main.urls')),
 ]+ static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
